@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { supabase } from './supabase';
 
 type Language = 'en' | 'fa';
@@ -140,12 +140,25 @@ const translations = {
 
 function OwlMark({ size = 42 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size}
-      fill="none" aria-label="NOCTUA emblem" role="img">
-      <path d="M9 13 L25 23 L32 15 L39 23 L55 13 L51 43 Q32 62 13 43 Z"
-        stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M14 28 L25 23 L32 31 L39 23 L50 28"
-        stroke="currentColor" strokeWidth="1.3" />
+    <svg
+      viewBox="0 0 64 64"
+      width={size}
+      height={size}
+      fill="none"
+      aria-label="NOCTUA emblem"
+      role="img"
+    >
+      <path
+        d="M9 13 L25 23 L32 15 L39 23 L55 13 L51 43 Q32 62 13 43 Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14 28 L25 23 L32 31 L39 23 L50 28"
+        stroke="currentColor"
+        strokeWidth="1.3"
+      />
       <path d="M19 35 Q24 27 29 35 Q24 43 19 35Z" stroke="currentColor" />
       <path d="M35 35 Q40 27 45 35 Q40 43 35 35Z" stroke="currentColor" />
       <circle cx="24" cy="35" r="1.5" fill="currentColor" />
@@ -212,17 +225,27 @@ export default function App() {
   }
 
   useEffect(() => {
-    loadArticles();
+    let active = true;
 
-    supabase.auth.getSession().then(({ data }) => {
-      setSessionUser(data.session?.user ?? null);
-    });
+    async function initialize() {
+      const { data } = await supabase.auth.getSession();
+
+      if (!active) return;
+
+      const user = data.session?.user ?? null;
+      setSessionUser(user);
+
+      await loadArticles();
+    }
+
+    initialize();
 
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setSessionUser(session?.user ?? null);
     });
 
     return () => {
+      active = false;
       data.subscription.unsubscribe();
     };
   }, []);
@@ -233,7 +256,7 @@ export default function App() {
     });
   };
 
-  async function handleLogin(event: React.FormEvent) {
+  async function handleLogin(event: FormEvent) {
     event.preventDefault();
     setLoginError('');
 
@@ -254,6 +277,8 @@ export default function App() {
     }
 
     setSessionUser(data.user);
+    setPassword('');
+    await loadArticles();
   }
 
   async function handleLogout() {
@@ -262,6 +287,7 @@ export default function App() {
     setAdminOpen(false);
     setDraft(emptyDraft);
     setEditingId(null);
+    await loadArticles();
   }
 
   function startNewArticle() {
@@ -279,20 +305,25 @@ export default function App() {
       body_fa: getText(article.body_fa),
       published: article.published === true,
     });
+
     setEditingId(article.id);
   }
 
-  async function saveArticle(event: React.FormEvent) {
+  async function saveArticle(event: FormEvent) {
     event.preventDefault();
 
     if (!isOwner || !sessionUser) return;
 
     setSaving(true);
 
+    const baseSlug = makeSlug(draft.title || draft.title_fa) || 'noctua-article';
+
     const payload = {
       title: draft.title.trim(),
       title_fa: draft.title_fa.trim(),
-      slug: makeSlug(draft.title || draft.title_fa) + '-' + Date.now(),
+      slug: editingId
+        ? `${baseSlug}-${editingId}`
+        : `${baseSlug}-${Date.now()}`,
       excerpt: draft.excerpt.trim(),
       excerpt_fa: draft.excerpt_fa.trim(),
       body: draft.body.trim(),
@@ -305,10 +336,7 @@ export default function App() {
     const result = editingId
       ? await supabase
           .from('articles')
-          .update({
-            ...payload,
-            slug: makeSlug(draft.title || draft.title_fa) + '-' + editingId,
-          })
+          .update(payload)
           .eq('id', editingId)
       : await supabase
           .from('articles')
@@ -380,38 +408,59 @@ export default function App() {
   return (
     <div className="app noctua-app" dir={isFa ? 'rtl' : 'ltr'}>
       <header className="site-header">
-        <a className="brand" href="#home"
+        <a
+          className="brand"
+          href="#home"
           onClick={(event) => {
             event.preventDefault();
             setAdminOpen(false);
             scrollTo('home');
-          }}>
-          <span className="brand-icon"><OwlMark size={30} /></span>
+          }}
+        >
+          <span className="brand-icon">
+            <OwlMark size={30} />
+          </span>
           <span className="brand-name">NOCTUA</span>
         </a>
 
         <nav className="site-nav">
           {!adminOpen && (
             <>
-              <button onClick={() => scrollTo('archive')}>{t.archive}</button>
-              <button onClick={() => {
-                setSection('articles');
-                scrollTo('archive');
-              }}>{t.articles}</button>
-              <button onClick={() => {
-                setSection('notes');
-                scrollTo('archive');
-              }}>{t.notes}</button>
+              <button onClick={() => scrollTo('archive')}>
+                {t.archive}
+              </button>
+
+              <button
+                onClick={() => {
+                  setSection('articles');
+                  scrollTo('archive');
+                }}
+              >
+                {t.articles}
+              </button>
+
+              <button
+                onClick={() => {
+                  setSection('notes');
+                  scrollTo('archive');
+                }}
+              >
+                {t.notes}
+              </button>
             </>
           )}
 
-          <button className="language-button"
-            onClick={() => setLanguage(isFa ? 'en' : 'fa')}>
+          <button
+            className="language-button"
+            onClick={() => setLanguage(isFa ? 'en' : 'fa')}
+          >
             {t.language}
           </button>
 
-          <button className="language-button"
-            onClick={() => setAdminOpen(!adminOpen)}>
+          <button
+            className="language-button"
+            onClick={() => setAdminOpen(!adminOpen)}
+          >
             {t.admin}
           </button>
         </nav>
@@ -421,12 +470,16 @@ export default function App() {
         <main className="admin-section">
           {!isOwner ? (
             <section className="admin-card">
-              <div className="admin-emblem"><OwlMark size={58} /></div>
+              <div className="admin-emblem">
+                <OwlMark size={58} />
+              </div>
+
               <p className="admin-kicker">NOCTUA / PRIVATE ACCESS</p>
               <h2>{t.login}</h2>
 
               <form className="admin-form" onSubmit={handleLogin}>
                 <label>{t.email}</label>
+
                 <input
                   type="email"
                   value={email}
@@ -435,6 +488,7 @@ export default function App() {
                 />
 
                 <label>{t.password}</label>
+
                 <input
                   type="password"
                   value={password}
@@ -442,7 +496,9 @@ export default function App() {
                   required
                 />
 
-                {loginError && <p className="admin-error">{loginError}</p>}
+                {loginError && (
+                  <p className="admin-error">{loginError}</p>
+                )}
 
                 <button className="admin-primary" type="submit">
                   {t.signIn}
@@ -456,18 +512,27 @@ export default function App() {
                   <p className="admin-kicker">NOCTUA / PRIVATE AREA</p>
                   <h2>{t.dashboard}</h2>
                 </div>
-                <button className="admin-secondary" onClick={handleLogout}>
+
+                <button
+                  className="admin-secondary"
+                  onClick={handleLogout}
+                >
                   {t.signOut}
                 </button>
               </div>
 
               <div className="admin-actions">
-                <button className="admin-primary"
-                  onClick={startNewArticle}>
+                <button
+                  className="admin-primary"
+                  onClick={startNewArticle}
+                >
                   + {t.newArticle}
                 </button>
-                <button className="admin-secondary"
-                  onClick={() => setAdminOpen(false)}>
+
+                <button
+                  className="admin-secondary"
+                  onClick={() => setAdminOpen(false)}
+                >
                   {t.back}
                 </button>
               </div>
@@ -477,46 +542,90 @@ export default function App() {
 
                 <form className="admin-form" onSubmit={saveArticle}>
                   <label>{t.title}</label>
-                  <input value={draft.title}
-                    onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                    required />
+
+                  <input
+                    value={draft.title}
+                    onChange={(event) =>
+                      setDraft({ ...draft, title: event.target.value })
+                    }
+                    required
+                  />
 
                   <label>{t.titleFa}</label>
-                  <input value={draft.title_fa}
-                    onChange={(e) => setDraft({ ...draft, title_fa: e.target.value })} />
+
+                  <input
+                    value={draft.title_fa}
+                    onChange={(event) =>
+                      setDraft({ ...draft, title_fa: event.target.value })
+                    }
+                  />
 
                   <label>{t.excerpt}</label>
-                  <textarea value={draft.excerpt}
-                    onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })} />
+
+                  <textarea
+                    value={draft.excerpt}
+                    onChange={(event) =>
+                      setDraft({ ...draft, excerpt: event.target.value })
+                    }
+                  />
 
                   <label>{t.excerptFa}</label>
-                  <textarea value={draft.excerpt_fa}
-                    onChange={(e) => setDraft({ ...draft, excerpt_fa: e.target.value })} />
+
+                  <textarea
+                    value={draft.excerpt_fa}
+                    onChange={(event) =>
+                      setDraft({ ...draft, excerpt_fa: event.target.value })
+                    }
+                  />
 
                   <label>{t.body}</label>
-                  <textarea rows={7} value={draft.body}
-                    onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
+
+                  <textarea
+                    rows={7}
+                    value={draft.body}
+                    onChange={(event) =>
+                      setDraft({ ...draft, body: event.target.value })
+                    }
+                  />
 
                   <label>{t.bodyFa}</label>
-                  <textarea rows={7} value={draft.body_fa}
-                    onChange={(e) => setDraft({ ...draft, body_fa: e.target.value })} />
+
+                  <textarea
+                    rows={7}
+                    value={draft.body_fa}
+                    onChange={(event) =>
+                      setDraft({ ...draft, body_fa: event.target.value })
+                    }
+                  />
 
                   <label className="admin-check">
-                    <input type="checkbox"
+                    <input
+                      type="checkbox"
                       checked={draft.published}
-                      onChange={(e) => setDraft({
-                        ...draft,
-                        published: e.target.checked,
-                      })} />
+                      onChange={(event) =>
+                        setDraft({
+                          ...draft,
+                          published: event.target.checked,
+                        })
+                      }
+                    />
                     {t.published}
                   </label>
 
                   <div className="admin-actions">
-                    <button className="admin-primary" type="submit" disabled={saving}>
+                    <button
+                      className="admin-primary"
+                      type="submit"
+                      disabled={saving}
+                    >
                       {saving ? '...' : t.save}
                     </button>
-                    <button className="admin-secondary" type="button"
-                      onClick={startNewArticle}>
+
+                    <button
+                      className="admin-secondary"
+                      type="button"
+                      onClick={startNewArticle}
+                    >
                       {t.cancel}
                     </button>
                   </div>
@@ -525,26 +634,46 @@ export default function App() {
 
               <div className="admin-list">
                 <h3>{t.dashboard}</h3>
+
                 {articles.length === 0 ? (
                   <p>{t.noArticles}</p>
-                ) : articles.map((article) => (
-                  <div className="admin-article" key={String(article.id)}>
-                    <div>
-                      <strong>{getText(article.title) || getText(article.title_fa)}</strong>
-                      <span>{article.published ? t.publishedLabel : t.draft}</span>
+                ) : (
+                  articles.map((article) => (
+                    <div
+                      className="admin-article"
+                      key={String(article.id)}
+                    >
+                      <div>
+                        <strong>
+                          {getText(article.title) ||
+                            getText(article.title_fa)}
+                        </strong>
+
+                        <span>
+                          {article.published
+                            ? t.publishedLabel
+                            : t.draft}
+                        </span>
+                      </div>
+
+                      <div className="admin-actions">
+                        <button
+                          className="admin-secondary"
+                          onClick={() => startEdit(article)}
+                        >
+                          {t.edit}
+                        </button>
+
+                        <button
+                          className="admin-danger"
+                          onClick={() => deleteArticle(article.id)}
+                        >
+                          {t.delete}
+                        </button>
+                      </div>
                     </div>
-                    <div className="admin-actions">
-                      <button className="admin-secondary"
-                        onClick={() => startEdit(article)}>
-                        {t.edit}
-                      </button>
-                      <button className="admin-danger"
-                        onClick={() => deleteArticle(article.id)}>
-                        {t.delete}
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </section>
           )}
@@ -558,73 +687,29 @@ export default function App() {
             </div>
 
             <div className="hero-center">
-              <div className="hero-emblem"><OwlMark size={74} /></div>
+              <div className="hero-emblem">
+                <OwlMark size={74} />
+              </div>
+
               <p className="hero-eyebrow">{t.featured}</p>
               <h1>NOCTUA</h1>
+
               <div className="hero-divider">
                 <span />
                 <span className="divider-star">✳</span>
                 <span />
               </div>
+
               <p className="hero-tagline">{t.tagline}</p>
               <p className="hero-description">{t.description}</p>
-              <button className="hero-cta" onClick={() => scrollTo('archive')}>
+
+              <button
+                className="hero-cta"
+                onClick={() => scrollTo('archive')}
+              >
                 <span>{t.explore}</span>
                 <span className="cta-arrow">↗</span>
               </button>
             </div>
 
-            <div className="hero-bottomline">
-              <span>EST. MMXXVI</span>
-              <span>INDEPENDENT / DIGITAL / JOURNAL</span>
-            </div>
-          </section>
-
-          <section className="archive-section" id="archive">
-            <div className="archive-heading">
-              <div>
-                <p className="archive-kicker">01 — {t.index}</p>
-                <h2>{t.archive}</h2>
-              </div>
-              <span className="archive-number">N° 001</span>
-            </div>
-
-            <div className="archive-toolbar">
-              <div className="archive-filters">
-                {(['all', 'articles', 'notes'] as Section[]).map((item) => (
-                  <button key={item}
-                    className={section === item ? 'selected' : ''}
-                    onClick={() => setSection(item)}>
-                    {item === 'all' ? t.all : t[item]}
-                  </button>
-                ))}
-              </div>
-
-              <input type="search" value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder={t.search} aria-label={t.search} />
-            </div>
-
-            {loading ? (
-              <div className="archive-empty">
-                <div className="empty-emblem"><OwlMark size={48} /></div>
-                <p>{t.loading}</p>
-              </div>
-            ) : hasError ? (
-              <div className="archive-empty">
-                <div className="empty-emblem"><OwlMark size={48} /></div>
-                <p>{t.error}</p>
-                <p>{errorMessage || 'Unknown error'}</p>
-              </div>
-            ) : visibleArticles.length === 0 ? (
-              <div className="archive-empty">
-                <div className="empty-emblem"><OwlMark size={48} /></div>
-                <span className="empty-number">— 001 —</span>
-                <h3>{t.emptyTitle}</h3>
-                <p>{t.emptyText}</p>
-              </div>
-            ) : (
-              <div className="archive-entries">
-                {visibleArticles.map((article) => {
-                  const title = isFa
-                    ? getText(article.title_fa) || getText
+            <div classNam
