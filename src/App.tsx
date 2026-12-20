@@ -1,87 +1,132 @@
-import { useState } from 'react'
+
+import { useState } from "react";
+
+type Language = "en" | "fa";
+type Section = "all" | "articles" | "notes";
+
+const content = {
+  en: {
+    tagline: "See more clearly in silence.",
+    description: "A space for thoughts, ideas, and discoveries.",
+    articles: "Articles",
+    notes: "Notes",
+    all: "All",
+    search: "Search the archive...",
+    latest: "LATEST ENTRIES",
+    empty: "Nothing here yet. New entries are coming.",
+    explore: "Explore ideas. Question everything.",
+    footer: "A QUIET PLACE FOR LOUD THOUGHTS.",
+  },
+  fa: {
+    tagline: "در سکوت، دقیق‌تر ببین.",
+    description: "فضایی برای اندیشه‌ها، ایده‌ها و کشف‌های تازه.",
+    articles: "مقاله‌ها",
+    notes: "یادداشت‌ها",
+    all: "همه",
+    search: "در آرشیو جست‌وجو کن...",
+    latest: "تازه‌ترین نوشته‌ها",
+    empty: "هنوز نوشته‌ای وجود ندارد. به‌زودی...",
+    explore: "ایده‌ها را کشف کن. همه‌چیز را به پرسش بکش.",
+    footer: "مکانی آرام برای اندیشه‌های بلند.",
+  },
+};
 
 export default function App() {
-  const [language, setLanguage] = useState<'en' | 'fa'>('en')
+  const [language, setLanguage] = useState<Language>("en");
+  const [section, setSection] = useState<Section>("all");
+  const [search, setSearch] = useState("");
 
-  const isFa = language === 'fa'
+  const t = content[language];
+  const isFa = language === "fa";
 
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        background: '#090909',
-        color: '#eeeeee',
-        fontFamily: 'Arial, sans-serif',
-        padding: '32px 8%',
-        direction: isFa ? 'rtl' : 'ltr',
-      }}
-    >
-      <header style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        borderBottom: '1px solid #292929',
-        paddingBottom: 24,
-      }}>
-        <h2 style={{ letterSpacing: 5 }}>NOCTUA.</h2>
+    <main className="site" dir={isFa ? "rtl" : "ltr"}>
+      <header className="navbar">
+        <a className="brand" href="#">
+          NOCTUA<span>.</span>
+        </a>
+
+        <nav className="nav-links">
+          <button
+            className={section === "articles" ? "active" : ""}
+            onClick={() => setSection("articles")}
+          >
+            {t.articles}
+          </button>
+          <button
+            className={section === "notes" ? "active" : ""}
+            onClick={() => setSection("notes")}
+          >
+            {t.notes}
+          </button>
+        </nav>
+
         <button
-          onClick={() => setLanguage(isFa ? 'en' : 'fa')}
-          style={{
-            background: 'transparent',
-            color: '#ddd',
-            border: '1px solid #555',
-            padding: '9px 16px',
-            cursor: 'pointer',
-          }}
+          className="language"
+          onClick={() =>
+            setLanguage(language === "en" ? "fa" : "en")
+          }
         >
-          {isFa ? 'English' : 'فارسی'}
+          {isFa ? "EN" : "FA"}
         </button>
       </header>
 
-      <section style={{ maxWidth: 760, margin: '110px auto 90px' }}>
-        <p style={{ color: '#888', letterSpacing: 4 }}>
-          {isFa ? 'دانش • اندیشه • یادداشت' : 'KNOWLEDGE • THOUGHT • NOTES'}
-        </p>
+      <section className="hero">
+        <div className="eyebrow">
+          <span className="status-dot" />
+          INDEPENDENT KNOWLEDGE ARCHIVE
+        </div>
 
-        <h1 style={{
-          fontSize: 'clamp(42px, 8vw, 76px)',
-          lineHeight: 1.15,
-          letterSpacing: isFa ? 0 : -3,
-        }}>
-          {isFa ? 'در سکوت، دقیق‌تر ببین.' : 'See deeper in silence.'}
-        </h1>
+        <h1>NOCTUA</h1>
 
-        <p style={{ color: '#999', fontSize: 18, lineHeight: 1.9 }}>
-          {isFa
-            ? 'فضایی برای اندیشه، کشف و ثبت آنچه ارزش ماندن دارد.'
-            : 'A space for thinking, discovering, and preserving what matters.'}
-        </p>
+        <p className="tagline">{t.tagline}</p>
+        <p className="description">{t.description}</p>
+
+        <div className="hero-line" />
+
+        <p className="hero-caption">{t.explore}</p>
       </section>
 
-      <section style={{
-        borderTop: '1px solid #292929',
-        paddingTop: 28,
-        maxWidth: 760,
-        margin: 'auto',
-      }}>
-        <p style={{ color: '#777', letterSpacing: 3 }}>
-          {isFa ? 'به NOCTUA خوش آمدی' : 'WELCOME TO NOCTUA'}
-        </p>
+      <section className="archive">
+        <div className="archive-heading">
+          <div>
+            <span className="eyebrow">01 / ARCHIVE</span>
+            <h2>{t.latest}</h2>
+          </div>
+        </div>
 
-        <h2 style={{ fontWeight: 400 }}>
-          {isFa ? 'به‌زودی، نوشته‌های تازه.' : 'New perspectives, coming soon.'}
-        </h2>
+        <div className="filters">
+          {(["all", "articles", "notes"] as Section[]).map((item) => (
+            <button
+              key={item}
+              className={section === item ? "selected" : ""}
+              onClick={() => setSection(item)}
+            >
+              {t[item]}
+            </button>
+          ))}
+        </div>
+
+        <div className="search-box">
+          <span>⌕</span>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t.search}
+          />
+        </div>
+
+        <div className="empty-state">
+          <span className="empty-symbol">✳</span>
+          <p>{t.empty}</p>
+          <span className="empty-line" />
+        </div>
       </section>
 
-      <footer style={{
-        marginTop: 120,
-        borderTop: '1px solid #292929',
-        paddingTop: 24,
-        color: '#666',
-        fontSize: 13,
-      }}>
-        © NOCTUA — {new Date().getFullYear()}
+      <footer className="footer">
+        <span>NOCTUA © 2026</span>
+        <span>{t.footer}</span>
       </footer>
     </main>
-  )
+  );
 }
