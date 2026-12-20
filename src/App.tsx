@@ -712,4 +712,123 @@ export default function App() {
               </button>
             </div>
 
-            <div classNam
+            <div className="hero-bottomline">
+              <span>EST. MMXXVI</span>
+              <span>INDEPENDENT / DIGITAL / JOURNAL</span>
+            </div>
+          </section>
+
+          <section className="archive-section" id="archive">
+            <div className="archive-heading">
+              <div>
+                <p className="archive-kicker">01 — {t.index}</p>
+                <h2>{t.archive}</h2>
+              </div>
+
+              <span className="archive-number">N° 001</span>
+            </div>
+
+            <div className="archive-toolbar">
+              <div className="archive-filters">
+                {(['all', 'articles', 'notes'] as Section[]).map((item) => (
+                  <button
+                    key={item}
+                    className={section === item ? 'selected' : ''}
+                    onClick={() => setSection(item)}
+                  >
+                    {item === 'all' ? t.all : t[item]}
+                  </button>
+                ))}
+              </div>
+
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={t.search}
+                aria-label={t.search}
+              />
+            </div>
+
+            {loading ? (
+              <div className="archive-empty">
+                <div className="empty-emblem">
+                  <OwlMark size={48} />
+                </div>
+                <p>{t.loading}</p>
+              </div>
+            ) : hasError ? (
+              <div className="archive-empty">
+                <div className="empty-emblem">
+                  <OwlMark size={48} />
+                </div>
+                <p>{t.error}</p>
+                <p>{errorMessage || 'Unknown error'}</p>
+                <button onClick={loadArticles}>
+                  {isFa ? 'تلاش دوباره' : 'Try again'}
+                </button>
+              </div>
+            ) : visibleArticles.length === 0 ? (
+              <div className="archive-empty">
+                <div className="empty-emblem">
+                  <OwlMark size={48} />
+                </div>
+                <span className="empty-number">— 001 —</span>
+                <h3>{t.emptyTitle}</h3>
+                <p>{t.emptyText}</p>
+              </div>
+            ) : (
+              <div className="archive-entries">
+                {visibleArticles.map((article) => {
+                  const title = isFa
+                    ? getText(article.title_fa) || getText(article.title)
+                    : getText(article.title) || getText(article.title_fa);
+
+                  const excerpt = isFa
+                    ? getText(article.excerpt_fa) || getText(article.excerpt)
+                    : getText(article.excerpt) || getText(article.excerpt_fa);
+
+                  const category =
+                    getText(article.category_name) ||
+                    getText(article.type) ||
+                    (isFa ? 'نوشته' : 'ENTRY');
+
+                  return (
+                    <article
+                      className="archive-entry"
+                      key={String(article.id)}
+                    >
+                      <div className="entry-meta">
+                        <span>{category}</span>
+                        <span>NO. {String(article.id).slice(0, 6)}</span>
+                      </div>
+
+                      <h3>{title}</h3>
+
+                      {excerpt && <p>{excerpt}</p>}
+
+                      <div className="entry-bottom">
+                        <span>NOCTUA</span>
+                        <span>↗</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </main>
+      )}
+
+      <footer className="site-footer">
+        <div className="footer-mark">
+          <OwlMark size={30} />
+        </div>
+
+        <span>NOCTUA</span>
+        <p>{t.footer}</p>
+        <small>{t.edition}</small>
+      </footer>
+    </div>
+  );
+}
