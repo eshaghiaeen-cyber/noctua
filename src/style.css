@@ -607,3 +607,16 @@ a {
   border-color: #aaa9a3 !important;
   color: #e8e6e0 !important;
 }
+/* NOCTUA — Silver Accent */
+:root {
+  --accent: #c4cbd2;
+}
+
+.editorial-hero .hero-center,
+.archive-section .section-label {
+  color: #c4cbd2;
+}
+
+.editorial-hero .hero-center svg {
+  color: #c4cbd2;
+}
