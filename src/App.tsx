@@ -99,7 +99,7 @@ export default function App() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-
+const [errorMessage, setErrorMessage] = useState('');
   const t = translations[language];
   const isFa = language === 'fa';
 
