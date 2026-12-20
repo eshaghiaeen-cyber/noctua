@@ -1,8 +1,21 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { supabase } from './supabase';
 
 type Language = 'en' | 'fa';
 type Section = 'all' | 'articles' | 'notes';
+
+type Article = {
+  id: string | number;
+  title?: string;
+  title_fa?: string;
+  excerpt?: string;
+  excerpt_fa?: string;
+  category?: unknown;
+  category_name?: string;
+  type?: string;
+  [key: string]: unknown;
+};
 
 const translations = {
   en: {
@@ -21,6 +34,8 @@ const translations = {
     language: 'FA',
     footer: 'THOUGHT. OBSERVATION. KNOWLEDGE.',
     edition: 'INDEPENDENT DIGITAL JOURNAL',
+    loading: 'Loading the archive...',
+    error: 'The archive could not be loaded. Please try again.',
   },
   fa: {
     tagline: 'در سکوت، دقیق‌تر ببین.',
@@ -38,6 +53,8 @@ const translations = {
     language: 'EN',
     footer: 'اندیشه. مشاهده. دانش.',
     edition: 'نشریه دیجیتال مستقل',
+    loading: 'در حال بارگذاری آرشیو...',
+    error: 'بارگذاری آرشیو ممکن نشد. دوباره تلاش کن.',
   },
 };
 
@@ -71,19 +88,89 @@ function OwlMark({ size = 42 }: { size?: number }) {
   );
 }
 
+function getText(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
 export default function App() {
   const [language, setLanguage] = useState<Language>('en');
   const [section, setSection] = useState<Section>('all');
   const [search, setSearch] = useState('');
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
   const t = translations[language];
   const isFa = language === 'fa';
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadArticles() {
+      setLoading(true);
+      setHasError(false);
+
+      const { data, error } = await supabase
+        .from('articles')
+        .select('*');
+
+      if (!active) return;
+
+      if (error) {
+        console.error('NOCTUA archive error:', error);
+        setHasError(true);
+        setArticles([]);
+      } else {
+        setArticles((data ?? []) as Article[]);
+      }
+
+      setLoading(false);
+    }
+
+    loadArticles();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
       behavior: 'smooth',
     });
   };
+
+  const visibleArticles = articles.filter((article) => {
+    const title = isFa
+      ? getText(article.title_fa) || getText(article.title)
+      : getText(article.title) || getText(article.title_fa);
+
+    const excerpt = isFa
+      ? getText(article.excerpt_fa) || getText(article.excerpt)
+      : getText(article.excerpt) || getText(article.excerpt_fa);
+
+    const category =
+      getText(article.category_name) ||
+      getText(article.type) ||
+      (typeof article.category === 'string' ? article.category : '');
+
+    const matchesSearch = `${title} ${excerpt}`
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const normalizedCategory = category.toLowerCase();
+
+    const isNote =
+      normalizedCategory.includes('note') ||
+      normalizedCategory.includes('یادداشت');
+
+    const matchesSection =
+      section === 'all' ||
+      (section === 'notes' && isNote) ||
+      (section === 'articles' && !isNote);
+
+    return matchesSearch && matchesSection;
+  });
 
   return (
     <div className="app noctua-app" dir={isFa ? 'rtl' : 'ltr'}>
@@ -140,7 +227,6 @@ export default function App() {
             </div>
 
             <p className="hero-eyebrow">{t.featured}</p>
-
             <h1>NOCTUA</h1>
 
             <div className="hero-divider">
@@ -198,14 +284,50 @@ export default function App() {
             />
           </div>
 
-          <div className="archive-empty">
-            <div className="empty-emblem">
-              <OwlMark size={48} />
+          {loading ? (
+            <div className="archive-empty">
+              <div className="empty-emblem">
+                <OwlMark size={48} />
+              </div>
+              <p>{t.loading}</p>
             </div>
-            <span className="empty-number">— 001 —</span>
-            <h3>{t.emptyTitle}</h3>
-            <p>{t.emptyText}</p>
-          </div>
+          ) : hasError ? (
+            <div className="archive-empty">
+              <div className="empty-emblem">
+                <OwlMark size={48} />
+              </div>
+              <p>{t.error}</p>
+            </div>
+          ) : visibleArticles.length === 0 ? (
+            <div className="archive-empty">
+              <div className="empty-emblem">
+                <OwlMark size={48} />
+              </div>
+              <span className="empty-number">— 001 —</span>
+              <h3>{t.emptyTitle}</h3>
+              <p>{t.emptyText}</p>
+            </div>
+          ) : (
+            <div className="archive-entries">
+              {visibleArticles.map((article) => {
+                const title = isFa
+                  ? getText(article.title_fa) || getText(article.title)
+                  : getText(article.title) || getText(article.title_fa);
+
+                const excerpt = isFa
+                  ? getText(article.excerpt_fa) || getText(article.excerpt)
+                  : getText(article.excerpt) || getText(article.excerpt_fa);
+
+                return (
+                  <article className="archive-entry" key={String(article.id)}>
+                    <span className="empty-number">— NOCTUA —</span>
+                    <h3>{title || 'NOCTUA'}</h3>
+                    {excerpt && <p>{excerpt}</p>}
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </section>
       </main>
 
