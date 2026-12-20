@@ -574,3 +574,36 @@ a {
     gap: 12px;
   }
 }
+
+/* NOCTUA — Navigation refinement */
+
+.site-header {
+  background: rgba(9, 10, 11, 0.96) !important;
+  border-bottom: 1px solid rgba(220, 216, 205, 0.10);
+}
+
+.site-nav button {
+  appearance: none;
+  background: transparent !important;
+  color: #aaa9a3 !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 400;
+  transition: color .25s ease;
+}
+
+.site-nav button:hover {
+  color: #e8e6e0 !important;
+}
+
+.site-nav .language-button {
+  background: transparent !important;
+  color: #aaa9a3 !important;
+  border: 1px solid rgba(220, 216, 205, 0.18) !important;
+  border-radius: 2px;
+}
+
+.site-nav .language-button:hover {
+  border-color: #aaa9a3 !important;
+  color: #e8e6e0 !important;
+}
