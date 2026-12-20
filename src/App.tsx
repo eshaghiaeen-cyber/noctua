@@ -7,62 +7,66 @@ type Section = 'all' | 'articles' | 'notes';
 const translations = {
   en: {
     tagline: 'IN SILENCE, SEE MORE CLEARLY.',
-    description: 'A quiet space for ideas, observations and knowledge.',
+    description: 'An independent space for thought, knowledge and observation.',
+    archive: 'THE ARCHIVE',
     articles: 'Articles',
     notes: 'Notes',
-    archive: 'THE ARCHIVE',
-    all: 'All',
+    all: 'All entries',
     search: 'Search the archive...',
-    emptyTitle: 'The archive is quiet.',
-    emptyText: 'Thoughtful work takes time. New entries will appear here.',
+    emptyTitle: 'A new chapter begins in silence.',
+    emptyText: 'The archive is being prepared. Thoughtful work takes time.',
     explore: 'Explore the archive',
-    footer: 'A PLACE FOR THOUGHT. BUILT IN SILENCE.',
+    featured: 'A SPACE FOR THE CURIOUS MIND',
+    index: 'INDEX',
     language: 'FA',
-    allLabel: 'All entries',
+    footer: 'THOUGHT. OBSERVATION. KNOWLEDGE.',
+    edition: 'INDEPENDENT DIGITAL JOURNAL',
   },
   fa: {
     tagline: 'در سکوت، دقیق‌تر ببین.',
-    description: 'فضایی آرام برای اندیشه‌ها، مشاهده‌ها و دانش.',
+    description: 'فضایی مستقل برای اندیشه، دانش و مشاهده.',
+    archive: 'آرشیو نوشته‌ها',
     articles: 'مقاله‌ها',
     notes: 'یادداشت‌ها',
-    archive: 'آرشیو',
-    all: 'همه',
+    all: 'تمام نوشته‌ها',
     search: 'جست‌وجو در آرشیو...',
-    emptyTitle: 'آرشیو هنوز ساکت است.',
-    emptyText: 'مطالب ارزشمند زمان می‌برند. نوشته‌های تازه به‌زودی اینجا قرار می‌گیرند.',
+    emptyTitle: 'فصل تازه‌ای در سکوت آغاز می‌شود.',
+    emptyText: 'آرشیو در حال آماده‌سازی است. اندیشه ارزشمند به زمان نیاز دارد.',
     explore: 'مشاهده آرشیو',
-    footer: 'جایی برای اندیشه؛ ساخته‌شده در سکوت.',
+    featured: 'برای ذهن‌های جست‌وجوگر',
+    index: 'فهرست',
     language: 'EN',
-    allLabel: 'تمام نوشته‌ها',
+    footer: 'اندیشه. مشاهده. دانش.',
+    edition: 'نشریه دیجیتال مستقل',
   },
 };
 
-function OwlMark() {
+function OwlMark({ size = 42 }: { size?: number }) {
   return (
     <svg
       viewBox="0 0 64 64"
-      width="38"
-      height="38"
+      width={size}
+      height={size}
       fill="none"
-      aria-label="NOCTUA owl symbol"
+      aria-label="NOCTUA emblem"
       role="img"
     >
       <path
-        d="M10 13 L25 23 L32 16 L39 23 L54 13 L51 43 Q32 61 13 43 Z"
+        d="M9 13 L25 23 L32 15 L39 23 L55 13 L51 43 Q32 62 13 43 Z"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <path
-        d="M15 27 L25 22 L32 30 L39 22 L49 27"
+        d="M14 28 L25 23 L32 31 L39 23 L50 28"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.3"
       />
-      <circle cx="24" cy="35" r="5" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="40" cy="35" r="5" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M19 35 Q24 27 29 35 Q24 43 19 35Z" stroke="currentColor" />
+      <path d="M35 35 Q40 27 45 35 Q40 43 35 35Z" stroke="currentColor" />
       <circle cx="24" cy="35" r="1.5" fill="currentColor" />
       <circle cx="40" cy="35" r="1.5" fill="currentColor" />
-      <path d="M29 43 L32 47 L35 43" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M29 43 L32 47 L35 43" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -75,117 +79,144 @@ export default function App() {
   const t = translations[language];
   const isFa = language === 'fa';
 
-  const goToArchive = () => {
-    document.getElementById('archive')?.scrollIntoView({
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
       behavior: 'smooth',
     });
   };
 
-  const selectSection = (next: Section) => {
-    setSection(next);
-    goToArchive();
-  };
-
   return (
-    <div className="app" dir={isFa ? 'rtl' : 'ltr'}>
-      <nav className="navbar">
+    <div className="app noctua-app" dir={isFa ? 'rtl' : 'ltr'}>
+      <header className="site-header">
         <a
           className="brand"
           href="#home"
-          aria-label="NOCTUA home"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={(event) => {
+            event.preventDefault();
+            scrollTo('home');
+          }}
         >
           <span className="brand-icon">
-            <OwlMark />
+            <OwlMark size={30} />
           </span>
-          <span>NOCTUA</span>
+          <span className="brand-name">NOCTUA</span>
         </a>
 
-        <div className="nav-links">
-          <button onClick={() => selectSection('articles')}>
+        <nav className="site-nav">
+          <button onClick={() => scrollTo('archive')}>
+            {t.archive}
+          </button>
+          <button onClick={() => {
+            setSection('articles');
+            scrollTo('archive');
+          }}>
             {t.articles}
           </button>
-          <button onClick={() => selectSection('notes')}>
+          <button onClick={() => {
+            setSection('notes');
+            scrollTo('archive');
+          }}>
             {t.notes}
           </button>
           <button
             className="language-button"
-            onClick={() =>
-              setLanguage(language === 'en' ? 'fa' : 'en')
-            }
-            aria-label="Change language"
+            onClick={() => setLanguage(isFa ? 'en' : 'fa')}
           >
             {t.language}
           </button>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
       <main>
-        <section className="hero" id="home">
-          <div className="hero-symbol">
-            <OwlMark />
+        <section className="editorial-hero" id="home">
+          <div className="hero-topline">
+            <span>NO. 001</span>
+            <span>{t.edition}</span>
           </div>
 
-          <p className="subtitle">EST. IN SILENCE</p>
+          <div className="hero-center">
+            <div className="hero-emblem">
+              <OwlMark size={74} />
+            </div>
 
-          <h1>NOCTUA</h1>
+            <p className="hero-eyebrow">{t.featured}</p>
 
-          <p className="hero-tagline">{t.tagline}</p>
-          <p>{t.description}</p>
+            <h1>NOCTUA</h1>
 
-          <button className="primary-button" onClick={goToArchive}>
-            {t.explore} <span aria-hidden="true">↗</span>
-          </button>
+            <div className="hero-divider">
+              <span />
+              <span className="divider-star">✳</span>
+              <span />
+            </div>
+
+            <p className="hero-tagline">{t.tagline}</p>
+            <p className="hero-description">{t.description}</p>
+
+            <button
+              className="hero-cta"
+              onClick={() => scrollTo('archive')}
+            >
+              <span>{t.explore}</span>
+              <span className="cta-arrow">↗</span>
+            </button>
+          </div>
+
+          <div className="hero-bottomline">
+            <span>EST. MMXXVI</span>
+            <span>INDEPENDENT / DIGITAL / JOURNAL</span>
+          </div>
         </section>
 
-        <section className="archive" id="archive">
-          <p className="section-label">01 / {t.archive}</p>
-          <h2>{t.archive}</h2>
-
-          <div className="filters">
-            <button
-              className={section === 'all' ? 'active' : ''}
-              onClick={() => setSection('all')}
-            >
-              {t.all}
-            </button>
-            <button
-              className={section === 'articles' ? 'active' : ''}
-              onClick={() => setSection('articles')}
-            >
-              {t.articles}
-            </button>
-            <button
-              className={section === 'notes' ? 'active' : ''}
-              onClick={() => setSection('notes')}
-            >
-              {t.notes}
-            </button>
+        <section className="archive-section" id="archive">
+          <div className="archive-heading">
+            <div>
+              <p className="archive-kicker">01 — {t.index}</p>
+              <h2>{t.archive}</h2>
+            </div>
+            <span className="archive-number">N° 001</span>
           </div>
 
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={t.search}
-            aria-label={t.search}
-          />
+          <div className="archive-toolbar">
+            <div className="archive-filters">
+              {(['all', 'articles', 'notes'] as Section[]).map((item) => (
+                <button
+                  key={item}
+                  className={section === item ? 'selected' : ''}
+                  onClick={() => setSection(item)}
+                >
+                  {item === 'all' ? t.all : t[item]}
+                </button>
+              ))}
+            </div>
 
-          <div className="empty-state">
-            <OwlMark />
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={t.search}
+              aria-label={t.search}
+            />
+          </div>
+
+          <div className="archive-empty">
+            <div className="empty-emblem">
+              <OwlMark size={48} />
+            </div>
+            <span className="empty-number">— 001 —</span>
             <h3>{t.emptyTitle}</h3>
             <p>{t.emptyText}</p>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div className="footer-symbol">
-          <OwlMark />
-        </div>
-        <p>NOCTUA</p>
+      <footer className="site-footer">
+        <OwlMark size={30} />
+        <p className="footer-brand">NOCTUA</p>
         <span>{t.footer}</span>
-        <p>© 2026 NOCTUA</p>
+        <div className="footer-bottom">
+          <span>© 2026 NOCTUA</span>
+          <span>{t.edition}</span>
+        </div>
       </footer>
     </div>
   );
