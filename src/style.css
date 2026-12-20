@@ -1,0 +1,40 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #090909;
+  color: #eeeeee;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  border-color: #aaa !important;
+  color: white !important;
+}
+
+::selection {
+  background: #eeeeee;
+  color: #090909;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 24px 6% !important;
+  }
+
+  section {
+    margin-top: 75px !important;
+  }
+}
