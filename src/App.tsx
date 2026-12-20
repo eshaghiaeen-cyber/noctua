@@ -504,52 +504,267 @@ export default function App() {
 
                   <label className="admin-check">
                     <input type="checkbox"
-                      checked={draft.published}
-                      onChange={(e) => setDraft({
-                        ...draft,
-                        published: e.target.checked,
-                      })} />
-                    {t.published}
-                  </label>
+
+<main className="admin-section">
+  {!isOwner ? (
+    <section className="admin-card admin-login">
+      <div className="admin-emblem"><OwlMark size={58} /></div>
+      <p className="admin-kicker">NOCTUA / SECURE ACCESS</p>
+      <h2>{t.login}</h2>
+      <p className="admin-login-description">
+        The private editorial workspace.
+      </p>
+
+      <form className="admin-form" onSubmit={handleLogin}>
+        <label>{t.email}</label>
+        <input
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
+
+        <label>{t.password}</label>
+        <input
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
+        />
+
+        {loginError && <p className="admin-error">{loginError}</p>}
+
+        <button className="admin-primary" type="submit">
+          {t.signIn} ↗
+        </button>
+      </form>
+      <span className="admin-login-footer">NOCTUA · PRIVATE EDITION</span>
+    </section>
+  ) : (
+    <section className="admin-dashboard">
+
+      <div className="admin-topbar">
+        <div className="admin-brand">
+          <OwlMark size={34} />
+          <div>
+            <strong>NOCTUA</strong>
+            <span>EDITORIAL CONTROL</span>
+          </div>
+        </div>
+
+        <div className="admin-top-actions">
+          <span className="admin-online">
+            <i /> SYSTEM ONLINE
+          </span>
+          <button className="admin-secondary" onClick={handleLogout}>
+            {t.signOut}
+          </button>
+        </div>
+      </div>
+
+      <div className="admin-welcome">
+        <div>
+          <p className="admin-kicker">PRIVATE WORKSPACE / 2026</p>
+          <h1>{t.dashboard}</h1>
+          <p>Manage your ideas. Shape your archive.</p>
+        </div>
+        <button
+          className="admin-primary"
+          onClick={startNewArticle}
+        >
+          + {t.newArticle}
+        </button>
+      </div>
+
+      <div className="admin-stats">
+        <div className="admin-stat">
+          <span>TOTAL ENTRIES</span>
+          <strong>{articles.length}</strong>
+          <small>All saved entries</small>
+        </div>
+
+        <div className="admin-stat">
+          <span>PUBLISHED</span>
+          <strong>{articles.filter((a) => a.published).length}</strong>
+          <small>Public entries</small>
+        </div>
+
+        <div className="admin-stat">
+          <span>DRAFTS</span>
+          <strong>{articles.filter((a) => !a.published).length}</strong>
+          <small>Private entries</small>
+        </div>
+      </div>
+
+      <div className="admin-workspace">
+
+        <div className="admin-editor admin-editor-panel" id="admin-editor">
+          <div className="admin-section-heading">
+            <div>
+              <p className="admin-kicker">01 / CONTENT CREATION</p>
+              <h2>{editingId ? t.edit : t.newArticle}</h2>
+            </div>
+            <span className="admin-section-symbol">✳</span>
+          </div>
+
+          <form className="admin-form" onSubmit={saveArticle}>
+            <div className="admin-field">
+              <label>{t.title}</label>
+              <input
+                value={draft.title}
+                onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                required
+                placeholder="Enter article title"
+              />
+            </div>
+
+            <div className="admin-field">
+              <label>{t.titleFa}</label>
+              <input
+                value={draft.title_fa}
+                onChange={(e) => setDraft({ ...draft, title_fa: e.target.value })}
+                placeholder="عنوان فارسی"
+              />
+            </div>
+
+            <div className="admin-field">
+              <label>{t.excerpt}</label>
+              <textarea
+                value={draft.excerpt}
+                onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })}
+                placeholder="A short introduction..."
+              />
+            </div>
+
+            <div className="admin-field">
+              <label>{t.excerptFa}</label>
+              <textarea
+                value={draft.excerpt_fa}
+                onChange={(e) => setDraft({ ...draft, excerpt_fa: e.target.value })}
+                placeholder="خلاصه مقاله..."
+              />
+            </div>
+
+            <div className="admin-field">
+              <label>{t.body}</label>
+              <textarea
+                rows={9}
+                value={draft.body}
+                onChange={(e) => setDraft({ ...draft, body: e.target.value })}
+                placeholder="Write your article..."
+              />
+            </div>
+
+            <div className="admin-field">
+              <label>{t.bodyFa}</label>
+              <textarea
+                rows={9}
+                value={draft.body_fa}
+                onChange={(e) => setDraft({ ...draft, body_fa: e.target.value })}
+                placeholder="متن مقاله را بنویسید..."
+              />
+            </div>
+
+            <label className="admin-check">
+              <input
+                type="checkbox"
+                checked={draft.published}
+                onChange={(e) => setDraft({
+                  ...draft,
+                  published: e.target.checked,
+                })}
+              />
+              {t.published}
+            </label>
+
+            <div className="admin-actions">
+              <button
+                className="admin-primary"
+                type="submit"
+                disabled={saving}
+              >
+                {saving ? 'SAVING...' : t.save}
+              </button>
+
+              <button
+                className="admin-secondary"
+                type="button"
+                onClick={startNewArticle}
+              >
+                {t.cancel}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div className="admin-library" id="admin-library">
+          <div className="admin-section-heading">
+            <div>
+              <p className="admin-kicker">02 / CONTENT LIBRARY</p>
+              <h2>{t.dashboard}</h2>
+            </div>
+            <span className="admin-library-count">
+              {articles.length} ENTRIES
+            </span>
+          </div>
+
+          {articles.length === 0 ? (
+            <p className="admin-empty">{t.noArticles}</p>
+          ) : (
+            <div className="admin-list">
+              {articles.map((article, index) => (
+                <div className="admin-article" key={String(article.id)}>
+                  <div className="admin-article-index">
+                    {String(index + 1).padStart(2, '0')}
+                  </div>
+
+                  <div className="admin-article-info">
+                    <strong>
+                      {getText(article.title) || getText(article.title_fa)}
+                    </strong>
+                    <span>
+                      {article.published ? t.publishedLabel : t.draft}
+                    </span>
+                  </div>
 
                   <div className="admin-actions">
-                    <button className="admin-primary" type="submit" disabled={saving}>
-                      {saving ? '...' : t.save}
+                    <button
+                      className="admin-secondary"
+                      onClick={() => startEdit(article)}
+                    >
+                      {t.edit}
                     </button>
-                    <button className="admin-secondary" type="button"
-                      onClick={startNewArticle}>
-                      {t.cancel}
+                    <button
+                      className="admin-danger"
+                      onClick={() => deleteArticle(article.id)}
+                    >
+                      {t.delete}
                     </button>
                   </div>
-                </form>
-              </div>
-
-              <div className="admin-list">
-                <h3>{t.dashboard}</h3>
-                {articles.length === 0 ? (
-                  <p>{t.noArticles}</p>
-                ) : articles.map((article) => (
-                  <div className="admin-article" key={String(article.id)}>
-                    <div>
-                      <strong>{getText(article.title) || getText(article.title_fa)}</strong>
-                      <span>{article.published ? t.publishedLabel : t.draft}</span>
-                    </div>
-                    <div className="admin-actions">
-                      <button className="admin-secondary"
-                        onClick={() => startEdit(article)}>
-                        {t.edit}
-                      </button>
-                      <button className="admin-danger"
-                        onClick={() => deleteArticle(article.id)}>
-                        {t.delete}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+                </div>
+              ))}
+            </div>
           )}
-        </main>
+        </div>
+
+      </div>
+
+      <footer className="admin-footer">
+        <span>NOCTUA / EDITORIAL SYSTEM</span>
+        <span>IN SILENCE, SEE MORE CLEARLY.</span>
+      </footer>
+
+      <button
+        className="admin-back-button"
+        onClick={() => setAdminOpen(false)}
+      >
+        ← {t.back}
+      </button>
+
+    </section>
+  )}
+</main>
+
       ) : (
         <main>
           <section className="editorial-hero" id="home">
