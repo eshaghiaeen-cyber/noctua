@@ -879,3 +879,248 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* NOCTUA — LUXURY ADMIN REDESIGN */
+
+.admin-section {
+  min-height: 100vh;
+  padding: 32px 5%;
+  color: #e8e8e8;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(180,180,180,.12), transparent 45%),
+    #08090b;
+  font-family: "DM Sans", sans-serif;
+}
+
+.admin-dashboard {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 25px;
+  border-bottom: 1px solid rgba(220,220,220,.12);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.admin-brand > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-brand strong {
+  color: #f0f0f0;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  letter-spacing: 4px;
+}
+
+.admin-brand span {
+  color: #777d86;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-online {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8d9991;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.admin-online i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #91b49b;
+  box-shadow: 0 0 10px rgba(145,180,155,.6);
+}
+
+.admin-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 65px 0 38px;
+}
+
+.admin-welcome h1 {
+  margin: 10px 0;
+  color: #f1f0ed;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 6vw, 58px);
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.admin-welcome > div > p:last-child {
+  color: #858991;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+.admin-kicker {
+  color: #9298a1;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 38px;
+}
+
+.admin-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  min-height: 140px;
+  background: linear-gradient(145deg, #191b20, #101114);
+  border: 1px solid rgba(210,210,210,.12);
+  border-radius: 13px;
+}
+
+.admin-stat::after {
+  content: "";
+  position: absolute;
+  right: -25px;
+  bottom: -50px;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(220,220,220,.07);
+  border-radius: 50%;
+  box-shadow: 0 0 0 15px rgba(220,220,220,.015),
+              0 0 0 30px rgba(220,220,220,.012);
+}
+
+.admin-stat > span {
+  display: block;
+  color: #858b95;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.admin-stat strong {
+  display: block;
+  margin: 14px 0 7px;
+  color: #efefed;
+  font-family: "Playfair Display", serif;
+  font-size: 39px;
+  font-weight: 400;
+}
+
+.admin-stat small {
+  color: #777c84;
+  font-size: 11px;
+}
+
+.admin-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.admin-editor-panel,
+.admin-library {
+  min-width: 0;
+  padding: 27px;
+  background: linear-gradient(145deg, #17191d, #101114);
+  border: 1px solid rgba(210,210,210,.13);
+  border-radius: 14px;
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 27px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(220,220,220,.1);
+}
+
+.admin-section-heading h2 {
+  margin: 8px 0 0;
+  color: #eee;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.admin-section-symbol {
+  color: #777d86;
+  font-size: 25px;
+}
+
+.admin-library-count {
+  color: #9298a1;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.admin-field label {
+  color: #aeb2ba;
+  font-size: 11px;
+  letter-spacing: .7px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  background: #0b0c0f;
+  border: 1px solid #30333a;
+  border-radius: 7px;
+  color: #ededed;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  border-color: #9da2ab;
+  box-shadow: 0 0 0 3px rgba(190,195,205,.06);
+}
+
+.admin-form textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.8;
+}
