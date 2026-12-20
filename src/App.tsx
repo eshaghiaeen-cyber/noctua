@@ -99,7 +99,8 @@ export default function App() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
   const t = translations[language];
   const isFa = language === 'fa';
 
@@ -109,6 +110,7 @@ const [errorMessage, setErrorMessage] = useState('');
     async function loadArticles() {
       setLoading(true);
       setHasError(false);
+      setErrorMessage('');
 
       const { data, error } = await supabase
         .from('articles')
@@ -119,6 +121,7 @@ const [errorMessage, setErrorMessage] = useState('');
       if (error) {
         console.error('NOCTUA archive error:', error);
         setHasError(true);
+        setErrorMessage(error.message);
         setArticles([]);
       } else {
         setArticles((data ?? []) as Article[]);
@@ -297,6 +300,7 @@ const [errorMessage, setErrorMessage] = useState('');
                 <OwlMark size={48} />
               </div>
               <p>{t.error}</p>
+              <p>{errorMessage || 'Unknown error'}</p>
             </div>
           ) : visibleArticles.length === 0 ? (
             <div className="archive-empty">
