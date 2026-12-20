@@ -375,3 +375,170 @@ footer {
     padding-right: 20px;
   }
 }
+
+/* NOCTUA — Signature identity */
+
+.brand {
+  gap: 13px;
+  color: #e8e6e0;
+  letter-spacing: .24em;
+  font-size: 15px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  color: #b9ad91;
+  border: 1px solid rgba(185, 173, 145, .3);
+  border-radius: 50%;
+  transition: .35s ease;
+}
+
+.brand:hover .brand-icon {
+  color: #e5dfd1;
+  border-color: #b9ad91;
+  transform: rotate(-8deg);
+}
+
+.hero {
+  padding-top: clamp(75px, 11vw, 130px);
+}
+
+.hero-symbol {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 30px;
+  display: grid;
+  place-items: center;
+  color: #b9ad91;
+  border: 1px solid rgba(185, 173, 145, .3);
+  border-radius: 50%;
+  box-shadow: 0 0 55px rgba(185, 173, 145, .07);
+  animation: noctua-breathe 5s ease-in-out infinite;
+}
+
+.hero-symbol svg {
+  width: 49px;
+  height: 49px;
+}
+
+.hero .subtitle {
+  margin-bottom: 15px;
+  color: #a89570;
+  letter-spacing: .32em;
+}
+
+.hero h1 {
+  text-shadow: 0 8px 45px rgba(220, 210, 190, .08);
+}
+
+.hero-tagline {
+  color: #d0c8b8 !important;
+  font-size: 15px !important;
+}
+
+.primary-button {
+  min-width: 190px;
+  padding: 15px 24px;
+}
+
+.primary-button span {
+  display: inline-block;
+  margin-inline-start: 10px;
+  transition: transform .25s ease;
+}
+
+.primary-button:hover span {
+  transform: translate(3px, -3px);
+}
+
+.filters button {
+  min-width: 85px;
+}
+
+.empty-state {
+  margin-top: 35px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.018),
+    transparent
+  );
+  border: 1px solid rgba(220,216,205,.1);
+  border-radius: 5px;
+}
+
+.empty-state::before {
+  content: none;
+}
+
+.empty-state svg {
+  width: 45px;
+  height: 45px;
+  color: #a89570;
+  opacity: .8;
+}
+
+.empty-state h3 {
+  color: #d8d5cd;
+  font-weight: 500;
+  letter-spacing: .03em;
+}
+
+.empty-state p {
+  color: #898984;
+  line-height: 2;
+}
+
+footer {
+  padding: 45px 20px;
+}
+
+.footer-symbol {
+  color: #a89570;
+  opacity: .8;
+  margin-bottom: 12px;
+}
+
+.footer-symbol svg {
+  width: 30px;
+  height: 30px;
+}
+
+footer p {
+  letter-spacing: .25em;
+}
+
+.language-button {
+  border: 1px solid rgba(185,173,145,.3) !important;
+  padding: 8px 12px !important;
+  border-radius: 3px;
+  color: #c5b99f !important;
+}
+
+@keyframes noctua-breathe {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(185,173,145,.04);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 55px rgba(185,173,145,.12);
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-symbol {
+    width: 70px;
+    height: 70px;
+  }
+
+  .hero-symbol svg {
+    width: 43px;
+    height: 43px;
+  }
+
+  .brand-icon {
+    width: 37px;
+    height: 37px;
+  }
+}
