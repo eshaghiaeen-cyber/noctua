@@ -9,10 +9,10 @@
   text-rendering: optimizeLegibility;
   --bg: #090a0b;
   --panel: #111315;
-  --silver: #d0cec6;
-  --muted: #858580;
-  --gold: #a89570;
-  --line: rgba(215, 210, 198, .15);
+  --silver: #d0d5da;
+  --muted: #858991;
+  --gold: #b8c2cc;
+  --line: rgba(215, 220, 228, .15);
 }
 
 * {
@@ -29,7 +29,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% 20%, rgba(166, 148, 112, .075), transparent 42%),
+    radial-gradient(ellipse at 50% 20%, rgba(184, 194, 204, .065), transparent 42%),
     #090a0b;
 }
 
@@ -58,7 +58,7 @@ a {
 
 ::selection {
   color: #090a0b;
-  background: #c8b99a;
+  background: #c4cbd2;
 }
 
 .noctua-app {
@@ -77,7 +77,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(9, 10, 11, .83);
+  background: rgba(9, 10, 11, .96);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--line);
 }
@@ -94,7 +94,7 @@ a {
   display: grid;
   place-items: center;
   color: var(--gold);
-  border: 1px solid rgba(168, 149, 112, .35);
+  border: 1px solid rgba(184, 194, 204, .35);
   border-radius: 50%;
   transition: .4s ease;
 }
@@ -102,7 +102,7 @@ a {
 .brand:hover .brand-icon {
   transform: rotate(-8deg);
   border-color: var(--gold);
-  box-shadow: 0 0 25px rgba(168, 149, 112, .12);
+  box-shadow: 0 0 25px rgba(184, 194, 204, .12);
 }
 
 .brand-name {
@@ -118,24 +118,33 @@ a {
 }
 
 .site-nav button {
+  appearance: none;
   padding: 9px 0;
   border: 0;
   background: transparent;
-  color: var(--muted);
+  color: #aaaeb5;
   font-size: 11px;
+  font-weight: 400;
   letter-spacing: .1em;
+  box-shadow: none;
   transition: color .25s ease;
 }
 
 .site-nav button:hover {
-  color: var(--silver);
+  color: #e8eaf0;
 }
 
 .site-nav .language-button {
   padding: 9px 13px;
-  border: 1px solid var(--line);
-  color: var(--gold);
+  border: 1px solid rgba(220, 225, 232, .18);
+  background: transparent;
+  color: #c1c8d0;
   border-radius: 2px;
+}
+
+.site-nav .language-button:hover {
+  border-color: #b8c2cc;
+  color: #e8eaf0;
 }
 
 /* Hero */
@@ -150,7 +159,7 @@ a {
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(168, 149, 112, .09), transparent 35%),
+    radial-gradient(ellipse at 50% 48%, rgba(184, 194, 204, .075), transparent 35%),
     linear-gradient(180deg, rgba(255,255,255,.012), transparent 65%);
 }
 
@@ -159,7 +168,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #777873;
+  color: #777d85;
   font-size: 9px;
   letter-spacing: .2em;
 }
@@ -180,9 +189,9 @@ a {
   place-items: center;
   margin: 0 auto 30px;
   color: var(--gold);
-  border: 1px solid rgba(168, 149, 112, .3);
+  border: 1px solid rgba(184, 194, 204, .3);
   border-radius: 50%;
-  box-shadow: 0 0 70px rgba(168, 149, 112, .07);
+  box-shadow: 0 0 70px rgba(184, 194, 204, .07);
   animation: emblem-glow 5s ease-in-out infinite;
 }
 
@@ -200,8 +209,8 @@ a {
   font-weight: 400;
   line-height: 1;
   letter-spacing: .14em;
-  color: #e5e2d9;
-  text-shadow: 0 0 55px rgba(220, 210, 190, .07);
+  color: #e5e7eb;
+  text-shadow: 0 0 55px rgba(220, 225, 235, .07);
 }
 
 .hero-divider {
@@ -224,7 +233,7 @@ a {
 }
 
 .hero-tagline {
-  color: #d2c9b8;
+  color: #d2d7df;
   font-size: 15px;
   letter-spacing: .1em;
 }
@@ -244,7 +253,7 @@ a {
   margin-top: 32px;
   padding: 15px 24px;
   min-width: 190px;
-  border: 1px solid rgba(197, 193, 183, .38);
+  border: 1px solid rgba(197, 205, 215, .38);
   border-radius: 2px;
   background: transparent;
   color: var(--silver);
@@ -257,7 +266,7 @@ a {
   color: #090a0b;
   background: var(--silver);
   border-color: var(--silver);
-  box-shadow: 0 8px 30px rgba(197, 193, 183, .08);
+  box-shadow: 0 8px 30px rgba(197, 205, 215, .08);
 }
 
 .cta-arrow {
@@ -298,7 +307,7 @@ a {
 }
 
 .archive-number {
-  color: #777873;
+  color: #777d85;
   font-size: 10px;
   letter-spacing: .2em;
 }
@@ -330,8 +339,8 @@ a {
 .archive-filters button:hover,
 .archive-filters button.selected {
   color: var(--silver);
-  border-color: rgba(197, 193, 183, .5);
-  background: rgba(197, 193, 183, .06);
+  border-color: rgba(197, 205, 215, .5);
+  background: rgba(197, 205, 215, .06);
 }
 
 .archive-toolbar input {
@@ -351,7 +360,7 @@ a {
 }
 
 .archive-toolbar input::placeholder {
-  color: #6d6e69;
+  color: #777d85;
 }
 
 /* Empty archive */
@@ -365,10 +374,10 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  border: 1px solid rgba(215, 210, 198, .1);
+  border: 1px solid rgba(215, 220, 228, .1);
   border-radius: 3px;
   background:
-    radial-gradient(ellipse at center, rgba(168,149,112,.055), transparent 60%),
+    radial-gradient(ellipse at center, rgba(184,194,204,.05), transparent 60%),
     #0d0f10;
 }
 
@@ -379,14 +388,14 @@ a {
 }
 
 .empty-number {
-  color: #777873;
+  color: #777d85;
   font-size: 9px;
   letter-spacing: .3em;
 }
 
 .archive-empty h3 {
   margin: 18px 0 8px;
-  color: #d8d5cd;
+  color: #d8dce2;
   font-family: 'Playfair Display', serif;
   font-weight: 400;
   font-size: clamp(20px, 4vw, 27px);
@@ -428,7 +437,7 @@ a {
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--line);
-  color: #696a65;
+  color: #777d85;
   font-size: 8px;
   letter-spacing: .16em;
 }
@@ -460,11 +469,11 @@ a {
 
 @keyframes emblem-glow {
   0%, 100% {
-    box-shadow: 0 0 35px rgba(168,149,112,.04);
+    box-shadow: 0 0 35px rgba(184,194,204,.04);
     transform: translateY(0);
   }
   50% {
-    box-shadow: 0 0 65px rgba(168,149,112,.12);
+    box-shadow: 0 0 65px rgba(184,194,204,.12);
     transform: translateY(-4px);
   }
 }
@@ -573,50 +582,4 @@ a {
     letter-spacing: .08em;
     gap: 12px;
   }
-}
-
-/* NOCTUA — Navigation refinement */
-
-.site-header {
-  background: rgba(9, 10, 11, 0.96) !important;
-  border-bottom: 1px solid rgba(220, 216, 205, 0.10);
-}
-
-.site-nav button {
-  appearance: none;
-  background: transparent !important;
-  color: #aaa9a3 !important;
-  border: none !important;
-  box-shadow: none !important;
-  font-weight: 400;
-  transition: color .25s ease;
-}
-
-.site-nav button:hover {
-  color: #e8e6e0 !important;
-}
-
-.site-nav .language-button {
-  background: transparent !important;
-  color: #aaa9a3 !important;
-  border: 1px solid rgba(220, 216, 205, 0.18) !important;
-  border-radius: 2px;
-}
-
-.site-nav .language-button:hover {
-  border-color: #aaa9a3 !important;
-  color: #e8e6e0 !important;
-}
-/* NOCTUA — Silver Accent */
-:root {
-  --accent: #c4cbd2;
-}
-
-.editorial-hero .hero-center,
-.archive-section .section-label {
-  color: #c4cbd2;
-}
-
-.editorial-hero .hero-center svg {
-  color: #c4cbd2;
 }
