@@ -583,3 +583,299 @@ a {
     gap: 12px;
   }
 }
+
+/* =================================
+   NOCTUA — LUXURY ADMIN DASHBOARD
+================================= */
+
+.admin-section {
+  min-height: 100vh;
+  padding: 48px 20px 80px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(170, 170, 170, 0.09), transparent 48%),
+    #090a0c;
+  color: #e8e8e8;
+}
+
+.admin-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 42px;
+  background: linear-gradient(145deg, #17191d, #101114);
+  border: 1px solid rgba(210, 210, 210, 0.13);
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+.admin-emblem {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(210, 210, 210, 0.3);
+  border-radius: 50%;
+  color: #d7d7d7;
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.admin-kicker {
+  color: #858991;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.admin-card h1,
+.admin-card h2,
+.admin-heading h2 {
+  color: #f0f0f0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.admin-card h1 {
+  text-align: center;
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.admin-card h2 {
+  font-size: 25px;
+  margin: 0 0 25px;
+}
+
+.admin-card p {
+  color: #92969e;
+  line-height: 1.8;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.admin-form label {
+  color: #bfc1c6;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  width: 100%;
+  margin-top: 9px;
+  padding: 15px 16px;
+  background: #0c0d10;
+  border: 1px solid #303238;
+  border-radius: 9px;
+  color: #ededed;
+  font: inherit;
+  outline: none;
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-form select:focus {
+  border-color: #aeb2bb;
+  box-shadow: 0 0 0 3px rgba(190, 195, 205, 0.08);
+}
+
+.admin-form textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.admin-primary,
+.admin-secondary,
+.admin-danger {
+  min-height: 46px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.admin-primary {
+  background: linear-gradient(135deg, #e1e1e1, #a9abb0);
+  border: 1px solid #e0e0e0;
+  color: #111214;
+  font-weight: 600;
+}
+
+.admin-primary:hover {
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(220, 220, 220, 0.13);
+  transform: translateY(-2px);
+}
+
+.admin-secondary {
+  background: transparent;
+  border: 1px solid #41434a;
+  color: #d6d7da;
+}
+
+.admin-secondary:hover {
+  border-color: #b8bbc2;
+  background: #202226;
+}
+
+.admin-danger {
+  background: transparent;
+  border: 1px solid #704747;
+  color: #d99595;
+}
+
+.admin-danger:hover {
+  background: rgba(130, 50, 50, 0.15);
+}
+
+.admin-error {
+  padding: 13px 15px;
+  background: rgba(150, 55, 55, 0.1);
+  border: 1px solid rgba(190, 90, 90, 0.25);
+  border-radius: 8px;
+  color: #e2a0a0;
+  font-size: 13px;
+}
+
+.admin-dashboard {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0 35px;
+  border-bottom: 1px solid #292b30;
+}
+
+.admin-heading h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-editor {
+  margin-top: 30px;
+  padding: 32px;
+  background: #141518;
+  border: 1px solid #303238;
+  border-radius: 16px;
+}
+
+.admin-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c6c7cb;
+  font-size: 13px;
+}
+
+.admin-check input {
+  accent-color: #d4d4d4;
+  width: 17px;
+  height: 17px;
+}
+
+.admin-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.admin-article {
+  padding: 22px;
+  background: linear-gradient(145deg, #181a1e, #111215);
+  border: 1px solid #303238;
+  border-radius: 13px;
+  transition: border-color .25s, transform .25s;
+}
+
+.admin-article:hover {
+  border-color: #777b83;
+  transform: translateY(-3px);
+}
+
+.admin-article h3 {
+  color: #e9e9e9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.admin-article p {
+  color: #898d95;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-article .admin-actions {
+  margin-top: 18px;
+}
+
+@media (max-width: 640px) {
+  .admin-section {
+    padding: 28px 14px 55px;
+  }
+
+  .admin-card {
+    margin: 15px auto;
+    padding: 27px 20px;
+    border-radius: 15px;
+  }
+
+  .admin-card h1 {
+    font-size: 29px;
+  }
+
+  .admin-dashboard {
+    width: 100%;
+  }
+
+  .admin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-heading h2 {
+    font-size: 27px;
+  }
+
+  .admin-actions {
+    width: 100%;
+  }
+
+  .admin-actions button {
+    flex: 1;
+  }
+
+  .admin-editor {
+    padding: 20px 15px;
+  }
+
+  .admin-list {
+    grid-template-columns: 1fr;
+  }
+}
